@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BiomeIslandBR</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; touch-action: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0f172a; font-family: system-ui, sans-serif; }
+    #hud {
+      position: fixed; top: 12px; left: 12px; z-index: 10;
+      color: #f8fafc; background: rgba(15, 23, 42, 0.72);
+      padding: 8px 12px; border-radius: 10px; font-size: 13px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    #joystick-zone {
+      position: fixed; left: 24px; bottom: 24px; width: 132px; height: 132px;
+      border-radius: 50%; background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.35); z-index: 20;
+    }
+    #joystick-knob {
+      position: absolute; left: 50%; top: 50%; width: 54px; height: 54px;
+      margin-left: -27px; margin-top: -27px; border-radius: 50%;
+      background: rgba(124, 58, 237, 0.9); border: 2px solid #ffffff;
+    }
+    #camera-hint {
+      position: fixed; right: 16px; bottom: 24px; z-index: 10;
+      color: #cbd5e1; background: rgba(15, 23, 42, 0.65);
+      padding: 8px 12px; border-radius: 10px; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div id="hud">BiomeIslandBR • Drag right side to orbit camera</div>
+  <div id="camera-hint">Joystick: Move • Right drag: Rotate</div>
+  <div id="joystick-zone">
+    <div id="joystick-knob"></div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x60a5fa);
+    scene.fog = new THREE.FogExp2(0x60a5fa, 0.0022);
+
+    const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.5, 2500);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    document.body.appendChild(renderer.domElement);
+
+    const hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 1.1);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+    dirLight.position.set(180, 320, 140);
+    dirLight.cast
